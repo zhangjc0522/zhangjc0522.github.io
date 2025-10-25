@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+	<meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title>WebCat</title>
+  </head>
+  <body>	
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速闪烁PNG+音频</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background: #000; /* 黑色背景更凸显快速闪烁效果 */
+        }
+        .fullscreen-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: 1;
+            /* 核心修改：0.2s为一个闪烁周期，速度极快 */
+            animation: blink 0.2s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; } /* 半周期时完全透明，闪烁对比强烈 */
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <img src="https://kkimgs.yisou.com/ims?kt=url&at=ori&key=aHR0cHM6Ly8yYS56b2wtaW1nLmNvbS5jbi9wcm9kdWN0Lzk0XzgwMHg2MDAvNDI4L2NlSk1UdG0ydEc4WDIuZ2lm&sign=yx:DkNcs1ckE__TiqbkyNp7fRtGwSs=&tv=0_0" class="fullscreen-bg" alt="快速闪烁全屏PNG">
+    <audio id="page-audio" src="https://m701.music.126.net/20251026013907/1803cf8e542ce2a99fbf9696a31d2dc1/jdymusic/obj/wo3DlMOGwrbDjj7DisKw/13634017818/8dfa/8673/fe5d/6fbeed423045d3e01fdc1a2341cec855.mp3?vuutv=iAv8zCAh/Rz97h5Zscb/e8w549Kmg+BnOvZUAK4+KdFrrmHw3OiiZ3xtNx5IeC62JTAWtPkeWQR3qs/QGoebv0kp3gyUJOI5M6ugefKQVmi8tAPJ/236BKF+nHivgc13U2iGtCvBnh25hG8DV7B20A==&cdntag=bWFyaz1vc193ZWIscXVhbGl0eV9zdGFuZGFyZA
+"></audio>
+<audio id="page-audio" src="333.mp3"></audio>
+<audio id="page-audio" src="444.mp3"></audio>
+    <script>
+        const audio = document.getElementById('page-audio');
+        let hasPlayed = false;
+        document.addEventListener('click', () => {
+            if (!hasPlayed) {
+                audio.play().catch(err => console.log('播放限制，需再次点击：', err));
+                hasPlayed = true;
+            }
+        });
+    </script>
+</body>
+</html> 
+  </body>
+</html>
